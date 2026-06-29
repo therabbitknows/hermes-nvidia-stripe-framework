@@ -1,0 +1,16 @@
+{
+  "name": "hermes-nvidia-stripe-framework",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Governed autonomous business operations framework for Hermes Agent, NVIDIA/Nemotron, NemoClaw/OpenShell, and Stripe.",
+  "type": "commonjs",
+  "scripts": {
+    "test": "node scripts/validate-framework.js && node scripts/smoke-test.js",
+    "validate": "node scripts/validate-framework.js",
+    "smoke": "node scripts/smoke-test.js"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
+

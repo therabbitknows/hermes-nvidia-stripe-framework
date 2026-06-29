@@ -1,0 +1,22 @@
+{
+  "approvals": [
+    {
+      "id": "demo-live-payment",
+      "created_at": "2026-06-29T00:00:00.000Z",
+      "status": "pending",
+      "action": {
+        "id": "demo-live-payment",
+        "label": "Create live payment link",
+        "production_effect": "live_money_movement",
+        "money_movement": "live",
+        "approval_required": true
+      },
+      "decision": {
+        "allowed_to_execute": false,
+        "approval_required": true,
+        "production_effect": "live_money_movement",
+        "reason": "protected action requires explicit operator approval"
+      }
+    }
+  ]
+}

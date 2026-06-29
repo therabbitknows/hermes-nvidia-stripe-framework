@@ -1,0 +1,122 @@
+{
+  "version": 1,
+  "control_plane": "control_plane",
+  "hosts": {
+    "control_plane": {
+      "role": "approvals_payments_final_writes",
+      "status": "ready",
+      "max_workers": 1,
+      "production_writes": true,
+      "allowed_task_types": [
+        "approval_review",
+        "stripe_test_listing",
+        "webhook_lifecycle"
+      ]
+    },
+    "gpu_reasoning_worker": {
+      "role": "model_heavy_research_scoring",
+      "status": "ready",
+      "max_workers": 2,
+      "production_writes": false,
+      "allowed_task_types": [
+        "pricing_research",
+        "sourcing_scoring",
+        "ocr_text_extraction"
+      ]
+    },
+    "visual_worker": {
+      "role": "cv_visual_qa_promotion_assets",
+      "status": "ready",
+      "max_workers": 1,
+      "production_writes": false,
+      "allowed_task_types": [
+        "cv_preprocess",
+        "dashboard_qa",
+        "promotion"
+      ]
+    },
+    "validation_worker": {
+      "role": "schema_gatekeeper_policy_review",
+      "status": "ready",
+      "max_workers": 1,
+      "production_writes": false,
+      "allowed_task_types": [
+        "proposal_validation",
+        "quality_gate"
+      ]
+    },
+    "monitor_worker": {
+      "role": "ops_reporting_light_fallback",
+      "status": "ready",
+      "max_workers": 1,
+      "production_writes": false,
+      "allowed_task_types": [
+        "monitor",
+        "ops_reporter"
+      ]
+    }
+  },
+  "routes": {
+    "pricing_research": {
+      "preferred_worker": "gpu_reasoning_worker",
+      "fallback_worker": "control_plane",
+      "production_effect": "none",
+      "approval_required": false
+    },
+    "sourcing_scoring": {
+      "preferred_worker": "gpu_reasoning_worker",
+      "fallback_worker": "control_plane",
+      "production_effect": "none",
+      "approval_required": false
+    },
+    "ocr_text_extraction": {
+      "preferred_worker": "gpu_reasoning_worker",
+      "fallback_worker": "control_plane",
+      "production_effect": "none",
+      "approval_required": false
+    },
+    "cv_preprocess": {
+      "preferred_worker": "visual_worker",
+      "fallback_worker": "control_plane",
+      "production_effect": "none",
+      "approval_required": false
+    },
+    "promotion": {
+      "preferred_worker": "visual_worker",
+      "fallback_worker": "control_plane",
+      "production_effect": "proposal_only",
+      "approval_required": true
+    },
+    "proposal_validation": {
+      "preferred_worker": "validation_worker",
+      "fallback_worker": "control_plane",
+      "production_effect": "none",
+      "approval_required": false
+    },
+    "ops_reporter": {
+      "preferred_worker": "monitor_worker",
+      "fallback_worker": "control_plane",
+      "production_effect": "none",
+      "approval_required": false
+    },
+    "stripe_test_listing": {
+      "preferred_worker": "control_plane",
+      "fallback_worker": null,
+      "production_effect": "test_payment_link",
+      "approval_required": true
+    },
+    "live_payment": {
+      "preferred_worker": "control_plane",
+      "fallback_worker": null,
+      "production_effect": "live_money_movement",
+      "approval_required": true
+    }
+  },
+  "task_map": {
+    "scout_market_research": "pricing_research",
+    "aegis_review": "proposal_validation",
+    "promo_asset": "promotion",
+    "payment_link": "stripe_test_listing"
+  }
+}
+
