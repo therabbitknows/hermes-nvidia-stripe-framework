@@ -2,7 +2,7 @@
 
 ## Primary Builder
 
-**Ricardo "DaRabbit"**  
+**Ricardo "TheRabbit"**  
 Owner/operator of OddCor Collectibles  
 X: [@rabbitknows](https://x.com/rabbitknows)  
 GitHub: [therabbitknows](https://github.com/therabbitknows)

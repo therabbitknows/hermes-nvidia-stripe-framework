@@ -84,7 +84,7 @@ This is an enterprise-style framework built from a real small-business operation
 
 ## Builder
 
-Built by Ricardo "DaRabbit", owner/operator of OddCor Collectibles.
+Built by Ricardo "TheRabbit", owner/operator of OddCor Collectibles.
 
 - X: [@rabbitknows](https://x.com/rabbitknows)
 - GitHub: [therabbitknows](https://github.com/therabbitknows)

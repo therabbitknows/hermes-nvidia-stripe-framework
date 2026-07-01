@@ -6,7 +6,7 @@ OddCor Agent Operations Framework
 
 ## Builder
 
-Ricardo "DaRabbit"  
+Ricardo "TheRabbit"  
 X: [@rabbitknows](https://x.com/rabbitknows)  
 GitHub: [therabbitknows](https://github.com/therabbitknows)
 
