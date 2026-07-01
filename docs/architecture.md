@@ -63,3 +63,33 @@ NemoClaw/OpenShell is the hardening layer for agent execution:
 - no Stripe secrets in sandbox
 - no production mutation without operator approval
 
+## Worker Specialization
+
+In practice, you will route tasks to specialized worker hosts, each with a single responsibility:
+
+| Worker Type | Role | Example Task | Constraints |
+|---|---|---|---|
+| Model execution | NVIDIA/Nemotron inference, OCR, research | `sourcing_scoring`, `pricing_research`, `ocr_text_extraction` | No Stripe secrets, no inventory mutations |
+| Validation | Schema checks, guardrail enforcement | `proposal_validation`, policy reviews | Read-only access, no state changes |
+| Monitoring | Health reporting, ops metrics | `ops_reporter`, alert summaries | Observability only, no decisions |
+| Research | Browser, market intelligence, docs | `research_browse`, `sponsor_docs_review` | No transactions, no sensitive data |
+| CV/QA | Image preprocessing, perspective correction | `cv_preprocess`, visual validation | Auxiliary; lower event rate |
+
+**Deployment Pattern:**
+
+1. Control plane receives business signal
+2. Control plane routes to the appropriate worker class (model execution, validation, monitoring, research, or CV/QA)
+3. Worker generates proposal artifact with `production_effect: none`
+4. Control plane evaluates + seeks approval
+5. Control plane executes on itself (Stripe, inventory, state mutations)
+6. Audit artifacts written to both planes
+
+**Transport:**
+
+- LAN-first SSH with unattended keys for batch execution
+- Tailscale fallback for remote/offline scenarios
+- Worker output streamed as JSON artifacts to control plane
+
+**Isolation:**
+
+Each worker host is independently managed and receives only the minimum context needed for its task. This separation of duties makes the system auditable and maintainable even as task complexity grows.

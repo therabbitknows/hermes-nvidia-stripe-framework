@@ -18,7 +18,7 @@ The goal is not to make an agent spend freely. The goal is to make the agent use
 4. Worker writes an audit artifact with `production_effect: none`.
 5. Approval queue shows the proposed action.
 6. Operator approves.
-7. Stripe test-mode action creates a payment/listing flow.
+7. Stripe action creates a test or explicitly approved live payment/listing flow.
 8. Webhook-first lifecycle updates the ledger.
 9. Report summarizes cost, action, result, and next recommendation.
 
@@ -31,4 +31,3 @@ The goal is not to make an agent spend freely. The goal is to make the agent use
 - audit artifacts
 - sandbox-ready security
 - reproducible deploy guardrails
-

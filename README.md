@@ -51,6 +51,8 @@ operator / dashboard / stream deck
 
 Read:
 
+- [Authors](AUTHORS.md)
+- [Hackathon Submission](SUBMISSION.md)
 - [Architecture](docs/architecture.md)
 - [Guardrails](docs/guardrails.md)
 - [Hackathon Demo Script](docs/hackathon-demo.md)
@@ -80,3 +82,9 @@ node src/payments/stripe-mode-guard.js
 
 This is an enterprise-style framework built from a real small-business operations need: pricing, listing, approvals, promotion, and payment lifecycle are too manual to keep current. The interesting part is not unchecked autonomy. It is governed autonomy with enterprise controls: separation of duties, audit artifacts, approvals, model governance, sandboxing, and payment boundaries.
 
+## Builder
+
+Built by Ricardo "DaRabbit", owner/operator of OddCor Collectibles.
+
+- X: [@rabbitknows](https://x.com/rabbitknows)
+- GitHub: [therabbitknows](https://github.com/therabbitknows)
